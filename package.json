@@ -1,0 +1,35 @@
+{
+  "name": "bizwizard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "check-data": "tsx scripts/check-data.ts",
+    "test": "vitest run",
+    "prebuild": "tsx scripts/check-data.ts",
+    "build": "next build",
+    "postbuild": "node scripts/fix-export-windows.mjs out",
+    "preview": "npx --yes serve@14 out",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "lucide-react": "^1.87.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}
