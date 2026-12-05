@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Home, Menu, Receipt, SlidersHorizontal, Store } from "lucide-react";
+import { ChevronRight, Home, Menu, Receipt, ShoppingCart, SlidersHorizontal, Store } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -29,13 +29,23 @@ export function TopBar() {
   );
 
   return (
-    <header className="z-20 flex items-center gap-2 border-b border-line/70 bg-card/95 px-3 pt-3 pb-2.5 backdrop-blur">
-      <Link href="/today/" className="flex min-w-0 flex-1 items-center gap-2.5" aria-label={t("nav.today")}>
+    <header className="z-20 flex items-center gap-2 border-b border-line/70 bg-card/95 px-3 pt-3 pb-2.5 backdrop-blur lg:gap-3 lg:px-8 lg:py-3.5">
+      <Link href="/today/" className="flex min-w-0 flex-1 items-center gap-2.5 lg:hidden" aria-label={t("nav.today")}>
         <Logo size={36} />
         <div className="min-w-0">
           <div className="truncate text-[15px] leading-tight font-bold">{shopName}</div>
           <div className="text-xs text-ink-3">{date(DEMO_TODAY, { weekday: true })}</div>
         </div>
+      </Link>
+      <div className="hidden min-w-0 flex-1 lg:block">
+        <div className="truncate text-lg leading-tight font-bold">{shopName}</div>
+        <div className="text-sm text-ink-3">{date(DEMO_TODAY, { weekday: true })}</div>
+      </div>
+      <Link
+        href="/sell/"
+        className="hidden min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-dark lg:inline-flex"
+      >
+        <ShoppingCart size={17} /> {t("top.newSale")}
       </Link>
       <button
         onClick={toggleLang}
@@ -44,7 +54,7 @@ export function TopBar() {
       >
         {lang === "en" ? "বাংলা" : "EN"}
       </button>
-      <button onClick={() => setMenu(true)} className="flex size-11 items-center justify-center rounded-full hover:bg-app" aria-label={t("menu.title")}>
+      <button onClick={() => setMenu(true)} className="flex size-11 items-center justify-center rounded-full hover:bg-app lg:hidden" aria-label={t("menu.title")}>
         <Menu size={22} />
       </button>
 

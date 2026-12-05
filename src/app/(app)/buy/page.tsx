@@ -3,6 +3,7 @@
 import { PackagePlus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { ProductPicker } from "@/components/ProductPicker";
+import { CartLines } from "@/components/CartLines";
 import { AddProductSheet } from "@/components/sheets";
 import { Button, cn, NumberInput, Sheet } from "@/components/ui";
 import { useT } from "@/i18n/useT";
@@ -39,8 +40,8 @@ export default function BuyPage() {
   };
 
   return (
-    <div className="flex min-h-full flex-col">
-      <div className="flex-1 px-4 pt-4 pb-4">
+    <div className="flex min-h-full flex-col lg:grid lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-6 lg:px-8 lg:pt-6 lg:pb-8 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="flex-1 px-4 pt-4 pb-4 lg:p-0">
         <div className="mb-3 flex items-start justify-between gap-2">
           <div>
             <h1 className="text-xl font-bold">{t("buy.title")}</h1>
@@ -60,10 +61,24 @@ export default function BuyPage() {
         />
       </div>
 
-      <div className="sticky bottom-0 z-10 border-t border-line bg-card px-4 py-3 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)]">
+      <div className="sticky bottom-0 z-10 border-t border-line bg-card px-4 py-3 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)] lg:top-0 lg:bottom-auto lg:rounded-2xl lg:border lg:border-line/70 lg:p-5 lg:shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
+        <CartLines
+          lines={items.map((x) => ({ id: x.p.id, label: name(x.p), qty: x.qty, unitPrice: x.unitCost }))}
+          empty={t("buy.empty")}
+          onRemove={(id) => setCart((c) => ({ ...c, [id]: 0 }))}
+        />
         <div className="flex items-center gap-2">
           <div className="flex-1">
-            <div className="text-xs text-ink-3">{count > 0 ? t("common.items", { n: count }) : t("buy.empty")}</div>
+            <div className="text-xs text-ink-3">
+              {count > 0 ? (
+                t("common.items", { n: count })
+              ) : (
+                <>
+                  <span className="lg:hidden">{t("buy.empty")}</span>
+                  <span className="hidden lg:inline">{t("sell.total")}</span>
+                </>
+              )}
+            </div>
             <div className="text-2xl leading-tight font-bold tabular">{tk(total)}</div>
             {count > 0 && <div className={cn("text-xs", d.cash - total < 0 ? "font-semibold text-bad" : "text-ink-3")}>{t("buy.cashAfter", { amount: tk(d.cash - total) })}</div>}
           </div>

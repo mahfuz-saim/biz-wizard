@@ -31,7 +31,7 @@ export default function ExpensesPage() {
     .sort((a, b) => b.amount - a.amount);
 
   return (
-    <div className="px-4 pt-4 pb-8">
+    <div className="px-4 pt-4 pb-8 lg:px-8 lg:pt-6">
       <div className="flex items-start justify-between gap-2">
         <div>
           <h1 className="text-xl font-bold">{t("exp.title")}</h1>
@@ -42,7 +42,8 @@ export default function ExpensesPage() {
         </Button>
       </div>
 
-      <Card className="mt-3">
+      <div className="lg:mt-5 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start lg:gap-6">
+      <Card className="mt-3 lg:mt-0 lg:p-6">
         <div className="flex items-baseline justify-between">
           <span className="text-sm font-semibold text-ink-2">{t("exp.total")}</span>
           <span className="text-2xl font-bold tabular">{tk(total)}</span>
@@ -68,7 +69,8 @@ export default function ExpensesPage() {
         )}
       </Card>
 
-      <SectionTitle>{t("exp.month")}</SectionTitle>
+      <div>
+      <SectionTitle className="lg:mt-0">{t("exp.month")}</SectionTitle>
       {list.length === 0 ? (
         <EmptyState icon={<Receipt size={26} />} text={t("exp.empty")} action={<Button onClick={() => setOpen(true)}>{t("exp.add")}</Button>} />
       ) : (
@@ -90,6 +92,8 @@ export default function ExpensesPage() {
           ))}
         </ul>
       )}
+      </div>
+      </div>
       <ExpenseSheet open={open} onClose={() => setOpen(false)} />
     </div>
   );

@@ -56,7 +56,7 @@ export function CashForecastChart() {
         </div>
       </div>
 
-      <div className="h-48 px-1 pt-3" aria-label={t("guard.title")}>
+      <div className="h-48 px-1 pt-3 lg:h-72 lg:px-3" aria-label={t("guard.title")}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 6, right: 12, bottom: 0, left: 0 }}>
             <defs>

@@ -52,8 +52,9 @@ export default function OnboardingPage() {
   const next = () => (step < 3 ? setStep(step + 1) : finish());
 
   return (
-    <div className="flex h-full flex-col bg-app">
-      <header className="bg-card px-4 pt-4 pb-3">
+    <div className="flex h-full flex-col bg-app md:items-center md:justify-center md:bg-[radial-gradient(circle_at_20%_10%,#e3f1ed,transparent_50%),radial-gradient(circle_at_85%_90%,#f6ead2,transparent_45%)] md:p-8">
+      <div className="flex h-full w-full flex-col md:h-auto md:max-h-full md:max-w-xl md:overflow-hidden md:rounded-3xl md:border md:border-line/70 md:bg-app md:shadow-xl">
+      <header className="bg-card px-4 pt-4 pb-3 md:px-6">
         <div className="flex items-center gap-2">
           <button
             onClick={() => (step > 1 ? setStep(step - 1) : router.push("/"))}
@@ -77,7 +78,7 @@ export default function OnboardingPage() {
         </div>
       </header>
 
-      <div className="no-scrollbar flex-1 overflow-y-auto px-4 pt-5 pb-4">
+      <div className="no-scrollbar flex-1 overflow-y-auto px-4 pt-5 pb-4 md:px-6 md:pb-6">
         {step === 1 && (
           <div className="space-y-4">
             <div>
@@ -179,11 +180,12 @@ export default function OnboardingPage() {
         )}
       </div>
 
-      <div className="border-t border-line bg-card px-4 py-3">
+      <div className="border-t border-line bg-card px-4 py-3 md:px-6 md:py-4">
         <Button size="lg" className="w-full" onClick={next}>
           {step < 3 ? t("onb.next") : t("onb.finish")}
           {step === 2 && selected.length > 0 && ` · ${num(selected.length)}`}
         </Button>
+      </div>
       </div>
     </div>
   );

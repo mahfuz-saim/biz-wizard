@@ -5,6 +5,7 @@ import { useState } from "react";
 import { HoldBadge, RiskBadge } from "@/components/badges";
 import { CustomerPicker } from "@/components/CustomerPicker";
 import { ProductPicker } from "@/components/ProductPicker";
+import { CartLines } from "@/components/CartLines";
 import { AddProductSheet } from "@/components/sheets";
 import { Button, cn, Dialog, Field, NumberInput, Sheet } from "@/components/ui";
 import { VoiceMock } from "@/components/VoiceMock";
@@ -106,8 +107,8 @@ export default function SellPage() {
   const neededCash = customer ? Math.min(total, Math.max(0, newDue - customer.creditLimit)) : 0;
 
   return (
-    <div className="flex min-h-full flex-col">
-      <div className="flex-1 px-4 pt-4 pb-4">
+    <div className="flex min-h-full flex-col lg:grid lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-6 lg:px-8 lg:pt-6 lg:pb-8 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="flex-1 px-4 pt-4 pb-4 lg:p-0">
         <h1 className="mb-3 text-xl font-bold">{t("sell.title")}</h1>
         <ProductPicker
           mode="sell"
@@ -121,7 +122,12 @@ export default function SellPage() {
       </div>
 
       {/* Checkout panel */}
-      <div className="sticky bottom-0 z-10 border-t border-line bg-card px-4 pt-3 pb-3 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)]">
+      <div className="sticky bottom-0 z-10 border-t border-line bg-card px-4 pt-3 pb-3 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)] lg:top-0 lg:bottom-auto lg:rounded-2xl lg:border lg:border-line/70 lg:p-5 lg:shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
+        <CartLines
+          lines={items.map((x) => ({ id: x.productId, label: name(x.p), qty: x.qty, unitPrice: x.price }))}
+          empty={t("sell.empty")}
+          onRemove={(id) => setQty(id, 0)}
+        />
         <div className="grid grid-cols-2 gap-1 rounded-xl bg-app p-1">
           {(["cash", "baki"] as const).map((m) => (
             <button
@@ -164,7 +170,16 @@ export default function SellPage() {
 
         <div className="mt-2.5 flex items-center gap-2">
           <div className="flex-1">
-            <div className="text-xs text-ink-3">{count > 0 ? t("common.items", { n: count }) : t("sell.empty")}</div>
+            <div className="text-xs text-ink-3">
+              {count > 0 ? (
+                t("common.items", { n: count })
+              ) : (
+                <>
+                  <span className="lg:hidden">{t("sell.empty")}</span>
+                  <span className="hidden lg:inline">{t("sell.total")}</span>
+                </>
+              )}
+            </div>
             <div className="text-2xl leading-tight font-bold tabular">{tk(total)}</div>
           </div>
           {count > 0 && (
@@ -172,7 +187,7 @@ export default function SellPage() {
               <Trash2 size={20} />
             </button>
           )}
-          <Button size="lg" disabled={total <= 0} onClick={confirm} className="min-w-[44%]">
+          <Button size="lg" disabled={total <= 0} onClick={confirm} className="min-w-[44%] lg:min-w-[50%]">
             {t("sell.confirm")}
           </Button>
         </div>

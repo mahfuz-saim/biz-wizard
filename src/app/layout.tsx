@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Hind_Siliguri, Inter } from "next/font/google";
-import { PhoneFrame } from "@/components/PhoneFrame";
+import { AppFrame } from "@/components/AppFrame";
 import "./globals.css";
 
 // next/font downloads these at build time and serves them from this site: no runtime font requests.
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${hind.variable} h-full antialiased`}>
       <body className="h-full">
-        <PhoneFrame>{children}</PhoneFrame>
+        <AppFrame>{children}</AppFrame>
       </body>
     </html>
   );

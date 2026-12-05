@@ -36,7 +36,7 @@ English is the default; the **বাংলা** toggle translates every string a
 4. **Trigger the limit warning.** Go to **Sell**, tap **Demo voice** twice (Karim's order on baki) and confirm: *This takes Karim to ৳1,900, over his safe limit of ৳1,500*. Try *Ask for partial cash*.
 5. **Skip an overstocked reorder.** Back on Today, tap **Skip reorder** on the mustard oil card. The ৳3,000 planned purchase leaves the forecast.
 
-Also try: *Restock → Share on WhatsApp → Mark as received* (stock up, cash down, planned outflow removed), *Hold baki* for Babul and then a baki sale to him, and **Undo** on any entry in Today's activity. The same steps are in the **Demo controls** side panel on desktop (top-bar menu → Demo controls on mobile), together with *Reset demo data*.
+Also try: *Restock → Share on WhatsApp → Mark as received* (stock up, cash down, planned outflow removed), *Hold baki* for Babul and then a baki sale to him, and **Undo** on any entry in Today's activity. The same steps are under **Demo controls** in the sidebar on desktop (top-bar menu → Demo controls on mobile), together with *Reset demo data*.
 
 ## How the numbers move (simple arithmetic only)
 
@@ -102,7 +102,7 @@ src/
   app/          routes: /, /onboarding, /today, /sell, /buy, /customers, /customers/[id],
                 /products, /products/[id], /expenses, /profile
   components/   ActionCards, CashForecastChart, ProductPicker, CustomerPicker, badges (StatusChip…),
-                PhoneFrame, BottomNav, TopBar, Toaster, VoiceMock, CustomerDetail, ProductDetail, sheets, ui
+                AppFrame, Sidebar, BottomNav, TopBar, CartLines, Toaster, VoiceMock, CustomerDetail, ProductDetail, sheets, ui
   data/         products.ts, customers.ts, transactions.ts, cash.ts, insights.ts, emptyShop.ts, voice.ts
   store/        useShopStore.ts (Zustand, in memory only)
   i18n/         en.ts, bn.ts, translate.ts, useT.ts

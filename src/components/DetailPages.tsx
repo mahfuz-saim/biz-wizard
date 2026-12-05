@@ -17,7 +17,7 @@ function Back({ href, label }: { href: string; label: string }) {
 export function CustomerDetailPage({ id }: { id: string }) {
   const { t } = useT();
   return (
-    <div className="px-4 pt-2 pb-8">
+    <div className="px-4 pt-2 pb-8 lg:px-8 lg:pt-5">
       <Back href="/customers/" label={t("custs.title")} />
       <CustomerDetail id={id} />
     </div>
@@ -27,7 +27,7 @@ export function CustomerDetailPage({ id }: { id: string }) {
 export function ProductDetailPage({ id }: { id: string }) {
   const { t } = useT();
   return (
-    <div className="px-4 pt-2 pb-8">
+    <div className="px-4 pt-2 pb-8 lg:px-8 lg:pt-5">
       <Back href="/products/" label={t("prods.title")} />
       <ProductDetail id={id} />
     </div>

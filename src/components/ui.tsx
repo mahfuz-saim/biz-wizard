@@ -36,12 +36,12 @@ export function Button({
   );
 }
 
-/* ---------- Portal into the phone frame ---------- */
+/* ---------- Portal into the overlay root ---------- */
 
 const noopSubscribe = () => () => {};
 
 export function FramePortal({ children }: { children: ReactNode }) {
-  // The overlay root lives in PhoneFrame; it doesn't exist during prerendering.
+  // The overlay root lives in AppFrame; it doesn't exist during prerendering.
   const el = useSyncExternalStore(
     noopSubscribe,
     () => document.getElementById("overlay-root"),
@@ -51,7 +51,7 @@ export function FramePortal({ children }: { children: ReactNode }) {
   return createPortal(children, el);
 }
 
-/* ---------- Bottom sheet ---------- */
+/* ---------- Sheet: bottom sheet on mobile, centred modal (or right drawer when tall) on desktop ---------- */
 
 export function Sheet({
   open,
@@ -77,25 +77,32 @@ export function Sheet({
   if (!open) return null;
   return (
     <FramePortal>
-      <div className="pointer-events-auto absolute inset-0 flex flex-col justify-end">
+      <div
+        className={cn(
+          "pointer-events-auto absolute inset-0 flex flex-col justify-end",
+          tall ? "lg:items-end" : "lg:items-center lg:justify-center lg:p-6",
+        )}
+      >
         <div className="animate-fade-in absolute inset-0 bg-black/40" onClick={onClose} aria-hidden />
         <div
           role="dialog"
           aria-modal="true"
           className={cn(
-            "animate-sheet-up relative flex max-h-[92%] flex-col rounded-t-3xl bg-card shadow-2xl",
-            tall && "h-[92%]",
+            "animate-sheet-up relative flex max-h-[92%] w-full flex-col rounded-t-3xl bg-card shadow-2xl",
+            tall
+              ? "h-[92%] lg:animate-slide-in lg:h-full lg:max-h-none lg:w-[480px] lg:rounded-none lg:rounded-l-3xl"
+              : "lg:animate-pop-in lg:max-h-[85vh] lg:max-w-lg lg:rounded-3xl",
           )}
         >
-          <div className="flex items-center gap-2 px-5 pt-3 pb-2">
-            <div className="absolute top-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-line" />
+          <div className="flex items-center gap-2 px-5 pt-3 pb-2 lg:pt-4">
+            <div className="absolute top-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-line lg:hidden" />
             <h2 className="mt-2 flex-1 text-lg font-bold">{title}</h2>
             <button onClick={onClose} className="mt-2 -mr-2 flex size-11 items-center justify-center rounded-full text-ink-2 hover:bg-app" aria-label="Close">
               <X size={20} />
             </button>
           </div>
-          <div className="no-scrollbar flex-1 overflow-y-auto px-5 pb-4">{children}</div>
-          {footer && <div className="border-t border-line bg-card px-5 pt-3 pb-5">{footer}</div>}
+          <div className="no-scrollbar flex-1 overflow-y-auto px-5 pb-4 lg:px-6">{children}</div>
+          {footer && <div className="border-t border-line bg-card px-5 pt-3 pb-5 lg:rounded-b-3xl lg:px-6">{footer}</div>}
         </div>
       </div>
     </FramePortal>
@@ -126,7 +133,7 @@ export function Dialog({
     <FramePortal>
       <div className="pointer-events-auto absolute inset-0 flex items-center justify-center p-5">
         <div className="animate-fade-in absolute inset-0 bg-black/45" onClick={onClose} aria-hidden />
-        <div role="alertdialog" aria-modal="true" className="animate-fade-in relative w-full rounded-3xl bg-card p-5 shadow-2xl">
+        <div role="alertdialog" aria-modal="true" className="animate-fade-in relative w-full max-w-md rounded-3xl bg-card p-5 shadow-2xl lg:animate-pop-in lg:p-6">
           {icon && (
             <div
               className={cn(
@@ -262,9 +269,9 @@ export function NumberInput({
 
 /* ---------- Layout bits ---------- */
 
-export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
+export function SectionTitle({ children, right, className }: { children: ReactNode; right?: ReactNode; className?: string }) {
   return (
-    <div className="mt-6 mb-2.5 flex items-center justify-between px-1">
+    <div className={cn("mt-6 mb-2.5 flex items-center justify-between px-1", className)}>
       <h2 className="text-[15px] font-bold tracking-tight text-ink">{children}</h2>
       {right}
     </div>

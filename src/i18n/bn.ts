@@ -377,4 +377,18 @@ export const bn: Record<TKey, string> = {
   "toast.addProduct": "{name} যোগ হয়েছে",
   "toast.received": "মাল বুঝে পাওয়া গেছে: {amount}",
   "toast.reset": "ডেমো ডেটা রিসেট হয়েছে",
+
+  "top.newSale": "নতুন বিক্রি",
+  "side.shop": "দোকান",
+  "side.manage": "ব্যবস্থাপনা",
+  "cart.title": "বর্তমান অর্ডার",
+  "cart.remove": "বাদ দিন",
+  "tbl.customer": "কাস্টমার",
+  "tbl.status": "অবস্থা",
+  "tbl.paidToday": "আজ জমা",
+  "tbl.product": "পণ্য",
+  "tbl.stock": "স্টক",
+  "tbl.tied": "আটকে থাকা টাকা",
+  "intro.preview": "ডেমো দোকানের ভেতরে",
+  "intro.desktopNote": "ফোন, ট্যাবলেট ও কম্পিউটারে চলে",
 };

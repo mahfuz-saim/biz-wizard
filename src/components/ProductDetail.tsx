@@ -24,6 +24,8 @@ export function ProductDetail({ id }: { id: string }) {
   const learning = p.status === "learning";
 
   return (
+    <div className="@container">
+    <div className="grid gap-3 @3xl:grid-cols-2 @3xl:items-start @3xl:gap-6">
     <div className="space-y-3">
       <div className="px-1">
         <h1 className="text-xl leading-tight font-bold">{name(p)}</h1>
@@ -73,11 +75,12 @@ export function ProductDetail({ id }: { id: string }) {
         </div>
         <div className="mt-1 text-center text-xs text-ink-3">{t("prod.perUnit", { unit })}</div>
       </Card>
+    </div>
 
       {chartData && (
         <Card>
           <div className="mb-2 text-sm font-bold">{t("prod.sales30")}</div>
-          <div className="h-40">
+          <div className="h-40 @3xl:h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 4, right: 4, bottom: 0, left: -12 }} barCategoryGap={2}>
                 <XAxis
@@ -110,6 +113,7 @@ export function ProductDetail({ id }: { id: string }) {
           </div>
         </Card>
       )}
+    </div>
     </div>
   );
 }

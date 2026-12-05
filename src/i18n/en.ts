@@ -375,6 +375,20 @@ export const en = {
   "toast.addProduct": "{name} added",
   "toast.received": "Restock received: {amount}",
   "toast.reset": "Demo data reset",
+
+  "top.newSale": "New sale",
+  "side.shop": "Shop",
+  "side.manage": "Manage",
+  "cart.title": "Current order",
+  "cart.remove": "Remove",
+  "tbl.customer": "Customer",
+  "tbl.status": "Status",
+  "tbl.paidToday": "Paid today",
+  "tbl.product": "Product",
+  "tbl.stock": "Stock",
+  "tbl.tied": "Cash tied up",
+  "intro.preview": "Inside the demo shop",
+  "intro.desktopNote": "Works on phone, tablet and desktop",
 };
 
 export type TKey = keyof typeof en;

@@ -18,7 +18,7 @@ export default function ProfilePage() {
 
   if (!prof) {
     return (
-      <div className="px-4 pt-4 pb-8">
+      <div className="px-4 pt-4 pb-8 lg:px-8 lg:pt-6">
         <h1 className="mb-3 text-xl font-bold">{t("prof.title")}</h1>
         <EmptyState text={t("prof.noData")} />
       </div>
@@ -33,7 +33,7 @@ export default function ProfilePage() {
   ];
 
   const summary = (
-    <Card className="overflow-hidden p-0!">
+    <Card className="@container overflow-hidden p-0!">
       <div className="bg-brand px-4 py-4 text-white">
         <div className="flex items-center gap-3">
           <Logo size={40} />
@@ -56,9 +56,9 @@ export default function ProfilePage() {
           <div className="h-2 rounded-full bg-[#f6c453]" style={{ width: `${prof.healthScore}%` }} />
         </div>
       </div>
-      <div className="grid grid-cols-2">
+      <div className="grid grid-cols-2 @xl:grid-cols-4">
         {metrics.map((m, i) => (
-          <div key={i} className={cn("p-4", i % 2 === 1 && "border-l border-line/70", i > 1 && "border-t border-line/70")}>
+          <div key={i} className={cn("border-line/70 p-4", i % 2 === 1 && "border-l", i > 1 && "border-t @xl:border-t-0", i === 2 && "@xl:border-l")}>
             <div className="flex items-center gap-1.5 text-brand">{m.icon}</div>
             <div className="mt-1 text-xs leading-tight font-semibold text-ink-3">{m.label}</div>
             <div className="mt-0.5 text-lg font-bold tabular">{m.value}</div>
@@ -69,12 +69,14 @@ export default function ProfilePage() {
   );
 
   return (
-    <div className="px-4 pt-4 pb-8">
+    <div className="px-4 pt-4 pb-8 lg:px-8 lg:pt-6">
       <h1 className="text-xl font-bold">{t("prof.title")}</h1>
-      <p className="mb-3 text-sm text-ink-3">{t("prof.sample")}</p>
+      <p className="mb-3 text-sm text-ink-3 lg:mb-5">{t("prof.sample")}</p>
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-6">
       {summary}
 
-      <Button className="mt-4 w-full" size="lg" onClick={() => setShare(true)}>
+      <div>
+      <Button className="mt-4 w-full lg:mt-0" size="lg" onClick={() => setShare(true)}>
         <Share2 size={18} /> {t("prof.share")}
       </Button>
       <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-ink-3">
@@ -85,6 +87,8 @@ export default function ProfilePage() {
         <Rocket size={22} className="shrink-0 text-warn" />
         <span className="text-sm font-semibold">{t("prof.soon")}</span>
       </Card>
+      </div>
+      </div>
 
       <Sheet open={share} onClose={() => setShare(false)} title={t("prof.previewTitle")}>
         <p className="mb-3 text-sm text-ink-2">{t("restock.to")}</p>

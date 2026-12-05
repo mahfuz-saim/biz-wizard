@@ -55,6 +55,8 @@ export function CustomerDetail({ id, compact }: { id: string; compact?: boolean 
   const history = [...c.history].reverse();
 
   return (
+    <div className="@container">
+    <div className="grid gap-3 @3xl:grid-cols-2 @3xl:items-start @3xl:gap-6">
     <div className="space-y-3">
       <div className="px-1">
         <div className="flex items-start gap-3">
@@ -131,9 +133,11 @@ export function CustomerDetail({ id, compact }: { id: string; compact?: boolean 
         </Button>
       </div>
 
+    </div>
+
       {!compact && (
-        <>
-          <h2 className="px-1 pt-3 text-[15px] font-bold">{t("cust.history")}</h2>
+        <div className="space-y-3">
+          <h2 className="px-1 pt-3 text-[15px] font-bold @3xl:pt-1">{t("cust.history")}</h2>
           {history.length === 0 ? (
             <EmptyState text={t("cust.noHistory")} />
           ) : (
@@ -160,8 +164,9 @@ export function CustomerDetail({ id, compact }: { id: string; compact?: boolean 
               </ul>
             </Card>
           )}
-        </>
+        </div>
       )}
+    </div>
 
       <PaymentSheet customerId={c.id} open={pay} onClose={() => setPay(false)} />
       <ReminderSheet customerId={c.id} open={remind} onClose={() => setRemind(false)} />

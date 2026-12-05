@@ -7,7 +7,7 @@ import { useT } from "@/i18n/useT";
 import type { TKey } from "@/i18n/translate";
 import { cn } from "./ui";
 
-const TABS: { href: string; key: TKey; icon: typeof Home }[] = [
+export const TABS: { href: string; key: TKey; icon: typeof Home }[] = [
   { href: "/today/", key: "nav.today", icon: Home },
   { href: "/sell/", key: "nav.sell", icon: ShoppingCart },
   { href: "/buy/", key: "nav.buy", icon: ShoppingBag },
@@ -15,13 +15,16 @@ const TABS: { href: string; key: TKey; icon: typeof Home }[] = [
   { href: "/products/", key: "nav.products", icon: Package },
 ];
 
+/** Tab matching shared with the desktop sidebar. */
+export const isActive = (pathname: string, href: string) => pathname.startsWith(href.slice(0, -1));
+
 export function BottomNav() {
   const pathname = usePathname() ?? "";
   const { t } = useT();
   return (
-    <nav className="z-20 grid grid-cols-5 border-t border-line bg-card px-1 pt-1 pb-[max(6px,env(safe-area-inset-bottom))]">
+    <nav className="z-20 grid grid-cols-5 border-t lg:hidden border-line bg-card px-1 pt-1 pb-[max(6px,env(safe-area-inset-bottom))]">
       {TABS.map(({ href, key, icon: Icon }) => {
-        const active = pathname.startsWith(href.slice(0, -1));
+        const active = isActive(pathname, href);
         return (
           <Link
             key={href}
