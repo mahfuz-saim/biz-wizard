@@ -1,10 +1,12 @@
 "use client";
 
-import { Info, Languages, Play, RotateCcw } from "lucide-react";
+import { Info, Languages, ListChecks, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useT } from "@/i18n/useT";
+import { useDemoPlayer } from "@/store/useDemoPlayer";
 import { useShop } from "@/store/useShopStore";
+import { DemoPlayerControls } from "./DemoPlayer";
 import { Button, cn, Dialog } from "./ui";
 
 const STEPS = [
@@ -15,13 +17,14 @@ const STEPS = [
   { title: "demo.step5", desc: "demo.step5d", href: "/today/" },
 ] as const;
 
-/** Reset, language and the "Play the story" guide. Desktop side panel and mobile menu sheet. */
+/** Auto-play, language, the step-by-step guide and reset. Desktop sidebar drawer and mobile menu sheet. */
 export function DemoPanel({ onNavigate, compact }: { onNavigate?: () => void; compact?: boolean }) {
   const { t, lang } = useT();
   const router = useRouter();
   const setLang = useShop((s) => s.setLang);
   const loadDemo = useShop((s) => s.loadDemo);
   const toast = useShop((s) => s.toast);
+  const stopPlayer = useDemoPlayer((s) => s.stop);
   const [confirmReset, setConfirmReset] = useState(false);
 
   const go = (href: string) => {
@@ -32,6 +35,8 @@ export function DemoPanel({ onNavigate, compact }: { onNavigate?: () => void; co
 
   return (
     <div className="flex flex-col gap-5">
+      <DemoPlayerControls onStart={onNavigate} />
+
       <div>
         <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink-2">
           <Languages size={16} /> {t("demo.lang")}
@@ -51,7 +56,7 @@ export function DemoPanel({ onNavigate, compact }: { onNavigate?: () => void; co
 
       <div>
         <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink-2">
-          <Play size={16} /> {t("demo.story")}
+          <ListChecks size={16} /> {t("play.guide")}
         </div>
         <ol className="flex flex-col gap-2">
           {STEPS.map((s, i) => (
@@ -93,6 +98,7 @@ export function DemoPanel({ onNavigate, compact }: { onNavigate?: () => void; co
             <Button
               variant="danger"
               onClick={() => {
+                stopPlayer();
                 loadDemo();
                 setConfirmReset(false);
                 toast(t("toast.reset"));

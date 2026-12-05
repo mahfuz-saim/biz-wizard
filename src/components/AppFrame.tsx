@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useT } from "@/i18n/useT";
+import { DemoPlayerBar } from "./DemoPlayer";
 import { Toaster } from "./Toaster";
 
 /**
@@ -20,6 +21,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
     <div className="relative h-dvh w-full overflow-hidden bg-app">
       {children}
       <div id="overlay-root" className="pointer-events-none fixed inset-0 z-50" />
+      <DemoPlayerBar />
       <Toaster />
     </div>
   );
